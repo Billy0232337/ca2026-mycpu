@@ -1,0 +1,37 @@
+{
+ "schema": 2,
+ "student": "N26152063",
+ "email": "enchengxu018@gmiail.com",
+ "head": "b13ee5ad4a533ffbf334279fe317bbc16efc06c7",
+ "base": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "upstream": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala"
+ ],
+ "change_sha256": "0e0b88407a8f2016ec8618f58527c568952321fdb4f1d3013f1bdd93464a1ae8",
+ "questions": [
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+   "line": 80,
+   "exercise": "1.5",
+   "quote": "                      (index < bytes)",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "For example, consider an SB instruction that stores a byte\nat address 0x1001, with rs2 = 0x12345678.\n\nIn this case, offset = 1 and bytes = 1.\nFor lane 2, index = 2 - 1 = 1.\nThe condition (index < bytes) evaluates to false.\n\nThis condition prevents the processor from writing to\nadditional byte lanes beyond the requested store size.\n\nIf this condition is removed, lane 2 and lane 3 will\nalso be enabled, corrupting adjacent memory bytes.\n\nThe RV32UI sb test would fail because the SB instruction\nincorrectly modifies bytes outside the target address."
+  },
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+   "line": 209,
+   "exercise": "1.10",
+   "quote": "        r.mem.bits.write := d.store",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This line tells the retire record whether the memory\naccess is a load or a store. If d.store is true,\nit records a write. Otherwise, it records a read.\n\nIts value matters in the cycle when the instruction\nretires and mem.valid is true. The retire output's\nmemory write signal is used by the co-simulation\nchecker to verify the memory operation."
+  }
+ ],
+ "answered_at": "2026-12-14T12:04:43+0800"
+}

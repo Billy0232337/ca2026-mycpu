@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "N26152063",
+ "email": "enchengxu018@gmiail.com",
+ "head": "b89138db6e0c68ddb4324884465731c7b347b437",
+ "base": "b13ee5ad4a533ffbf334279fe317bbc16efc06c7",
+ "upstream": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "files": [
+  "software/programs/quiz-arith/routines.S",
+  "software/programs/quiz-enc/routines.S",
+  "software/programs/quiz-nn/routines.S",
+  "software/programs/quiz-sine/routines.S"
+ ],
+ "change_sha256": "8bf17a87afae4d0746db781d99f6aba7386719a1cf1ab691473b95820f5acf01",
+ "questions": [
+  {
+   "file": "software/programs/quiz-sine/routines.S",
+   "line": 87,
+   "exercise": null,
+   "quote": "    jal     ra, .Lmulq_start",
+   "prompt": "Which registers does this instruction read and write here, and which rule of the calling convention must the routine keep around it?",
+   "answer": "The jal instruction reads the PC and writes PC + 4\ninto ra, then jumps to .Lmulq_start.\n\nSince jal overwrites ra, we need to save the original\nreturn address before calling another function.\nHere, we save it in a2, so the helper routine must\nnot overwrite a2 before we use it again."
+  },
+  {
+   "file": "software/programs/quiz-arith/routines.S",
+   "line": 136,
+   "exercise": null,
+   "quote": "    bnez    t0, .Lsqrt_loop",
+   "prompt": "Which registers does this instruction read and write here, and which rule of the calling convention must the routine keep around it?",
+   "answer": "This instruction reads t0 and compares it with zero.\nIf t0 is not zero, it jumps back to .Lsqrt_loop.\nIt updates the PC but does not write to any general-purpose register.\n\nSince t0 is a caller-saved register, the routine can\nmodify it without saving or restoring it. The branch\nalso does not change ra, so ret can still return correctly."
+  }
+ ],
+ "answered_at": "2026-12-14T13:11:52+0800"
+}

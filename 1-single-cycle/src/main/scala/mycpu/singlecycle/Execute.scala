@@ -59,14 +59,20 @@ class Execute(mutant: Option[String] = None) extends Module {
   branch_unit.io.a      := io.rs1_data
   branch_unit.io.b      := io.rs2_data
   val transfers = Wire(Bool()) // the ISA says control goes to the target, if the target allows it
+  transfers := (d.branch && branch_unit.io.taken) || d.jal || d.jalr
 
+  val target = Mux(d.jalr,
+                  alu.io.out & "hFFFFFFFE".U(32.W),
+                  alu.io.out)
+  io.target_misaligned := transfers && (target(1, 0) =/= 0.U)
+  io.redirect.valid := transfers && !io.target_misaligned
+  io.redirect.bits  := target
   // [CA26: Exercise 1.4] Control transfers: the redirect, and a target that is no instruction address
   // Contract: `redirect.valid` is high in exactly the cycles in which the instruction at `pc`
   // passes control to `redirect.bits`. The Unprivileged spec gives the target of JAL, of JALR and
   // of the branches, and says which instruction raises an instruction-address-misaligned
   // exception and in which case ("Control Transfer Instructions"): `target_misaligned` is that
   // exception. An instruction that raises it passes control nowhere (bootcamp 5.4; handout §T1.3).
-  ?
 }
 
 object Execute {

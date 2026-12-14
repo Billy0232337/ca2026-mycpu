@@ -49,11 +49,14 @@ class InstructionFetch(resetPc: Long) extends Module {
   io.inst        := Mux(io.fetch_fault, 0.U, io.imem.resp.bits.rdata)
   io.pc          := pc
   io.pc_plus4    := pc + 4.U
-
+  val nextPc = Mux(io.redirect.valid,io.redirect.bits,io.pc_plus4)
+  io.next_pc := nextPc
+  when(io.commit) {
+    pc := nextPc
+  }
   // [CA26: Exercise 1.1] Next-PC selection and PC update
   // Contract: `next_pc` is the address of the instruction that follows the one at `pc` in program
   // order, whether or not it completes in this cycle. The PC register moves there only when the
   // current instruction is done with: an instruction that waits for a device, or that halts the
   // core, must find the PC unchanged in the next cycle (bootcamp 5.4; handout §T1.1).
-  ?
 }

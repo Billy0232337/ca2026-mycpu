@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "N26152063",
+ "email": "enchengxu018@gmiail.com",
+ "head": "dbfc220ef4ede41131200a31710ddcb81c7448a2",
+ "base": "1c16afcd62c7d77491c2c257583c49b3d3f91024",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Execute.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala"
+ ],
+ "change_sha256": "7609409a47d7716b87f25c51688f0229d419af116c19573e8dc8f4c3ad3ba90c",
+ "questions": [
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+   "line": 240,
+   "exercise": "2.4",
+   "quote": "    -unsigned_result,",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "For example, if we execute DIV with -10 and 3,\nthe unsigned quotient is 3 and negate_result is true.\nThis line changes the result from 3 to -3.\n\nIf the sign correction is wrong, the RV32UM div test\nwould fail because it gets positive 3 instead of negative 3."
+  },
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala",
+   "line": 54,
+   "exercise": "2.2",
+   "quote": "  product(31, 0),",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "The MUL instruction only needs the lower 32 bits\nof the 64-bit product. That is why we use product(31, 0).\n\nIf we use product(63, 32) instead, we would return\nthe upper 32 bits, which would give the wrong result\nfor the MUL instruction."
+  }
+ ],
+ "answered_at": "2026-12-16T16:29:26+0800"
+}

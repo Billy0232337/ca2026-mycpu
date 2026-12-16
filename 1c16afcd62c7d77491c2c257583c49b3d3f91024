@@ -1,0 +1,41 @@
+{
+ "schema": 2,
+ "student": "N26152063",
+ "email": "enchengxu018@gmiail.com",
+ "head": "1c16afcd62c7d77491c2c257583c49b3d3f91024",
+ "base": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala",
+  "software/programs/quiz-arith/routines.S",
+  "software/programs/quiz-enc/routines.S",
+  "software/programs/quiz-nn/routines.S",
+  "software/programs/quiz-sine/routines.S"
+ ],
+ "change_sha256": "f2a61b17c5005e2b6764a23636d427aa902290717c8e7d1606f44f4bb9f86b34",
+ "questions": [
+  {
+   "file": "software/programs/quiz-enc/routines.S",
+   "line": 56,
+   "exercise": null,
+   "quote": "    andi    t0, a3, 0x7e0",
+   "prompt": "Which registers does this instruction read and write here, and which rule of the calling convention must the routine keep around it?",
+   "answer": "The instruction reads a3 and writes the result to t0.\nIt uses the mask 0x7e0 to extract bits 10 to 5 of\nthe branch offset.\n\nSince t0 is a caller-saved register, we can modify\nit without saving or restoring it. However, the\nroutine must preserve s0 to s11 and sp."
+  },
+  {
+   "file": "software/programs/quiz-arith/routines.S",
+   "line": 150,
+   "exercise": null,
+   "quote": ".size quiz_smin, .-quiz_smin",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "This is an assembler directive, not a CPU instruction.\nIt tells the assembler the size of the quiz_smin function.\n\nRemoving it would not change the number of execution\ncycles because it does not generate any machine\ninstruction. It only provides function size information."
+  }
+ ],
+ "answered_at": "2026-12-16T15:57:00+0800"
+}

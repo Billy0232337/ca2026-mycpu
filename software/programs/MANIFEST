@@ -50,3 +50,5 @@ perflocal privileged T3
 perflater privileged T3
 
 twoprod    user    T4
+
+serialcounter    privileged    T4

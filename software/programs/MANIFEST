@@ -48,3 +48,5 @@ quiz-enc   user     T1
 irqdiv     privileged T3
 perflocal privileged T3
 perflater privileged T3
+
+twoprod    user    T4

@@ -152,7 +152,12 @@ class CPU(
   // started for it in the execute stage, and a division in progress for it is abandoned. The
   // divider's handshake and its `kill` are defined in `Divider` (T2), whose paragraph on
   // combinational paths says what `kill` may depend on (handout §T3.3).
-  ?
+  take_interrupt := active &&
+    csr.io.irq.valid && !wfi_waiting
+
+  execute.io.valid := fetched && !take_interrupt
+
+  execute.io.kill := take_interrupt
 
   // ---- CSR instructions: presented in the cycle in which they execute (they never wait)
   val cmd = csr.io.csr.cmd
@@ -192,7 +197,19 @@ class CPU(
   // of this class: whether the WFI at the pc has already waited, and the `mip` its record shows.
   // `csr.io.irq.wake` says that an enabled interrupt is pending (`InterruptRequest`; Privileged
   // spec §3.3.3, "Wait for Interrupt"; handout §T3.3).
-  ?
+  val wfi_stall = sys.wfi && !csr.io.irq.wake
+
+  completes := fetched && execute.io.done &&
+    memory.io.done && !wfi_stall && !take_interrupt
+
+  when(fetched && !take_interrupt && wfi_stall) {
+    when(!wfi_waiting) {
+      wfi_mip := csr.io.mip
+    }
+    wfi_waiting := true.B
+  }.otherwise {
+    wfi_waiting := false.B
+  }
 
   // [CA26: Exercise 3.7] Traps and commit: what an instruction that traps leaves undone
   // Contract: `trap` and `commit` as their comments above say, and `memory.io.enable`, the data
@@ -201,7 +218,12 @@ class CPU(
   // lists the effects that must not happen. Every effect below is gated by `commit` or `trap`
   // alone, and `MemoryAccess` explains why a request on the data port is an effect in itself
   // (`CsrFile` for the contract of its ports; handout §T3.2).
-  ?
+  trap := take_interrupt || (completes && exception.valid)
+
+  commit := completes && !trap
+
+  memory.io.enable := fetched && !take_interrupt &&
+    !causes.fetch_fault && !illegal
 
   csr.io.trap.interrupt := take_interrupt
   csr.io.trap.exception := trap && !take_interrupt
@@ -304,7 +326,35 @@ object CPU {
     // exception priority"); T3-02 fixes the order of the two memory causes. `c` has what the
     // stages found, with the target of a jump or branch and the address of an access
     // (`ExceptionCauses`; handout §T3.2).
-    ?
+    exception.valid := c.fetch_fault || c.illegal ||
+      c.target_misaligned || c.ecall || c.ebreak ||
+      c.misaligned || c.fault
+
+    exception.bits := MuxCase(
+      RaisedException(0.U, 0.U),
+      Seq(
+        c.fetch_fault ->
+          RaisedException(1.U, c.pc),
+
+        c.illegal ->
+          RaisedException(2.U, c.inst),
+
+        c.target_misaligned ->
+          RaisedException(0.U, c.target),
+
+        c.ebreak ->
+          RaisedException(3.U, c.pc),
+
+        c.ecall ->
+          RaisedException(11.U, 0.U),
+
+        c.misaligned ->
+          RaisedException(Mux(c.store, 6.U, 4.U), c.addr),
+
+        c.fault ->
+          RaisedException(Mux(c.store, 7.U, 5.U), c.addr)
+      )
+    )
     exception
   }
 }

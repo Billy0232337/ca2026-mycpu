@@ -1,0 +1,33 @@
+{
+ "schema": 2,
+ "student": "N26152063",
+ "email": "enchengxu018@gmiail.com",
+ "head": "d79eb96973e86162c9a80255795b9c6696206e1f",
+ "base": "dbfc220ef4ede41131200a31710ddcb81c7448a2",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/Clint.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala"
+ ],
+ "change_sha256": "fdfbc8d2f75de9df276e2d767c6a9b0bce977c4d7b844a8729a9349dd86e79b6",
+ "questions": [
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+   "line": 330,
+   "exercise": "3.8",
+   "quote": "      c.target_misaligned || c.ecall || c.ebreak ||",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "We use the OR operator because any one of these\nconditions can cause an exception.\n\nIf we use AND instead, all these conditions would\nneed to be true at the same time. This would cause\nthe CPU to miss valid exceptions, such as an ECALL\ninstruction."
+  },
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala",
+   "line": 435,
+   "exercise": "3.2",
+   "quote": "      io.trap.interrupt,",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "We use io.trap.interrupt to distinguish an interrupt\nfrom a synchronous exception. If it is true, the Mux\nselects irq_cause. Otherwise, it selects io.trap.cause.\n\nIf we reverse the condition, mcause would record\nthe wrong cause, and the trap handler could handle\nthe wrong event."
+  }
+ ],
+ "answered_at": "2026-12-19T14:58:56+0800"
+}

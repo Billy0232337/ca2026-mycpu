@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "N26152063",
+ "email": "enchengxu018@gmiail.com",
+ "head": "329b2e0afd3f9429b3dbe66721d05a0e84c13f88",
+ "base": "d79eb96973e86162c9a80255795b9c6696206e1f",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Stage.scala"
+ ],
+ "change_sha256": "68d00ae6923a648dcdaa29f64c7a9ee7b3bba92f3245da13a056161d30c257bd",
+ "questions": [
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+   "line": 529,
+   "exercise": "4.3",
+   "quote": "    head.bits.pc + 4.U,",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "We use PC + 4 because FENCE.I is a 32-bit instruction,\nand the CPU needs to fetch the next instruction again\nafter flushing the pipeline.\n\nIf we use PC instead, the CPU may execute FENCE.I\nrepeatedly. If we use PC + 8, it would skip the\nnext instruction."
+  },
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+   "line": 80,
+   "exercise": "4.2",
+   "quote": "  io.stall := io.id.valid && (variant match {",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "For example, if io.id.valid is false but reads(io.ex)\nis true in the Stall variant, io.stall should be false\nbecause there is no valid instruction in the ID stage.\n\nWithout the valid check, the CPU could stall unnecessarily.\nHazardSpec would fail because the stall behavior would\nnot match the expected result."
+  }
+ ],
+ "answered_at": "2026-12-19T23:02:17+0800"
+}

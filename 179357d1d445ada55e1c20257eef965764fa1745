@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "N26152063",
+ "email": "enchengxu018@gmiail.com",
+ "head": "179357d1d445ada55e1c20257eef965764fa1745",
+ "base": "329b2e0afd3f9429b3dbe66721d05a0e84c13f88",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala"
+ ],
+ "change_sha256": "1580cd3ad43262dbf15f0658cd1f274cbedf54729d2029cfc061191e9ddd9015",
+ "questions": [
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+   "line": 95,
+   "exercise": "5.3",
+   "quote": "  io.master.r.bits.data :=",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "We use Mux1H to return data from the selected slave\nbased on r_sel. If the address is unmapped, r_none\nis true, and we return zero instead.\n\nIf we select the wrong slave, the master would\nreceive incorrect read data."
+  },
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+   "line": 114,
+   "exercise": "5.1",
+   "quote": "  io.axi.aw.valid := live && (start_write || aw_wait)",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "We use OR because AWVALID must be high when a write\nstarts or when the write address is still waiting\nfor AWREADY.\n\nIf we only use start_write, AWVALID may drop before\nthe slave accepts the address. This would violate\nthe AXI handshake protocol. The live signal also\nensures that AWVALID is low when the master is inactive."
+  }
+ ],
+ "answered_at": "2026-12-21T01:47:46+0800"
+}

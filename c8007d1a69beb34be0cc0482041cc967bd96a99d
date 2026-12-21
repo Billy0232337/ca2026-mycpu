@@ -1,0 +1,57 @@
+{
+ "schema": 2,
+ "student": "N26152063",
+ "email": "enchengxu018@gmiail.com",
+ "head": "c8007d1a69beb34be0cc0482041cc967bd96a99d",
+ "base": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Execute.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/Clint.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Stage.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala",
+  "software/programs/quiz-arith/routines.S",
+  "software/programs/quiz-enc/routines.S",
+  "software/programs/quiz-nn/routines.S",
+  "software/programs/quiz-sine/routines.S"
+ ],
+ "change_sha256": "b367ce47a0ffefba25cde764524aee1d3a6a72b53dec3920110a7dc9551ca59d",
+ "questions": [
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+   "line": 552,
+   "exercise": "4.3",
+   "quote": "  fetch.io.redirect.bits := MuxCase(",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This MuxCase selects the next PC when a redirect occurs.\nIt gives priority to trap, then mret_commit, then\nex_redirect, and otherwise uses id_target.\n\nIts value matters in the cycle when fetch.io.redirect.valid\nis true. The fetch unit reads redirect.bits to update its PC."
+  },
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala",
+   "line": 368,
+   "exercise": "3.3",
+   "quote": "  val mei_pending = mip(Mei) && mie(Mei)",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This line checks whether a machine external interrupt\nis both pending and enabled.\n\nIts value matters in the current cycle when the CPU\nchecks for interrupts. The pending signal reads it\nto determine whether any enabled interrupt is pending."
+  }
+ ],
+ "answered_at": "2026-12-21T13:43:31+0800"
+}
